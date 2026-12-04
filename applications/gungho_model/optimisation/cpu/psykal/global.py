@@ -38,7 +38,7 @@ def trans(psyir):
         'apply_mixed_operator_code',
         'apply_mixed_lu_operator_code',
         'apply_elim_mixed_lp_operator_code',
-        'scaled_matrix_vector_code'
+        'scaled_matrix_vector_code',
         'opt_apply_variable_hx_code',
         'dg_matrix_vector_code',
         'dg_inc_matrix_vector_code'#,
