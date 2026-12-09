@@ -656,11 +656,12 @@ contains
     number_of_layers  = modeldb%config%extrusion%number_of_layers()
     scaled_radius     = modeldb%config%planet%scaled_radius()
 
-    if (prepartitioned) then
-      tile_size_x = 1
-      tile_size_y = 1
-      inner_halo_tiles = .false.
-    else
+    ! Tile settings apply to both runtime and prepartitioned meshes.
+    ! Default to 1x1 (colouring) if there is no partitioning namelist.
+    tile_size_x = 1
+    tile_size_y = 1
+    inner_halo_tiles = .false.
+    if ( modeldb%config%namelist_exists('partitioning') ) then
       tile_size_x = maxval([1,modeldb%config%partitioning%tile_size_x()])
       tile_size_y = maxval([1,modeldb%config%partitioning%tile_size_y()])
       inner_halo_tiles = modeldb%config%partitioning%inner_halo_tiles()
