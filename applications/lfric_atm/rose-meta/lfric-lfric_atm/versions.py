@@ -3,7 +3,7 @@ import sys
 from metomi.rose.config import ConfigNode
 from metomi.rose.upgrade import MacroUpgrade  # noqa: F401
 
-from .version32_33 import *
+from .version33_40 import *
 
 
 class UpgradeError(Exception):
